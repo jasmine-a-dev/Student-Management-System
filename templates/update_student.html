@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Home Page</title>
+   <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  </head>
+  <body>
+  <center>
+    <h1>Update Student Details</h1>
+    <div class="forms">
+      <div class="form-card">
+          <form method="POST"onsubmit="return validateForm()">
+            {% csrf_token %}
+            <div>
+              <label for="sid">Student ID:</label><br>
+              <input type="number"id="sid" name="sid"value="{{sid}}"required>
+            </div><br>
+            <div>
+              <label for="sname">Student Name:</label><br>
+              <input type="text" id="sname"name="sname"value="{{sname}}">
+            </div><br>
+            <div>
+              <label for="sage">Age:</label><br>
+              <input type="number" id="sage"name="sage"value="{{sage}}" >
+            </div><br>
+            <div>
+              <label for="semail">Email:</label><br>
+              <input type="email" id="semail"name="semail"value="{{semail}}">
+            </div><br>
+            <div>
+            <label for="course">Course:</label><br>
+            <select name="course" id="course"value="{{course}}">
+              
+              <option value="Python Full Stack">Python Full Stack</option>
+              <option value="Java Full Stack">Java Full Stack</option>
+              <option value="MERN Full Stack">MERN Full Stack</option>
+              <option value="Software Testing">Software Testing</option>
+              <option value="Devops">Devops</option>
+            </select>
+            </div><br><br>
+            <div>
+              <input id="submit" type="submit">
+              
+          </div>

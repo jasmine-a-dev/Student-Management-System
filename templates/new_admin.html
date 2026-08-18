@@ -1,0 +1,62 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>New Admin Registration</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <div class="admin-container">
+
+        <div class="admin-card">
+
+            <div class="admin-image">
+                <img src="{% static 'img/adminlogo.jpg' %}" alt="Admin">
+            </div>
+
+            <h1>NEW ADMIN</h1>
+            <p class="subtitle">Create your administrator account</p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="input-group">
+                    <label for="aname">Name</label>
+                    <input
+                        type="text"
+                        id="aname"
+                        name="aname"
+                        placeholder="Enter your name"
+                        required>
+                </div>
+
+                <div class="input-group">
+                    <label for="upass">Password</label>
+                    <input
+                        type="password"
+                        id="upass"
+                        name="upass"
+                        placeholder="Enter your password"
+                        required>
+                </div>
+
+                <button class="admin-submit" type="submit"
+                    onclick="return confirm('Admin registered successfully')">
+                    Register
+                </button>
+
+            </form>
+
+            <a class="login-link" href="{% url 'admin_login' %}">
+                Already have an account? Login
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

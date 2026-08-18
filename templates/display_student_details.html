@@ -1,0 +1,70 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Students Details</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <div class="student-container">
+
+        <h1>Students Details</h1>
+
+        <table class="student-table">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Email</th>
+                    <th>Course</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for SO in DSO %}
+                <tr>
+                    <td>{{ SO.sid }}</td>
+                    <td>{{ SO.sname }}</td>
+                    <td>{{ SO.sage }}</td>
+                    <td>{{ SO.semail }}</td>
+                    <td>{{ SO.course }}</td>
+
+                    <td class="actions">
+
+                        <a href="{% url 'update_student' SO.sid %}">
+                            <button class="update-btn"
+                                onclick="return confirm('Are you sure you want to Update?')">
+                                Update
+                            </button>
+                        </a>
+
+                        <a href="{% url 'delete_student' SO.sid %}">
+                            <button class="delete-btn"
+                                onclick="return confirm('Are you sure you want to Delete?')">
+                                Delete
+                            </button>
+                        </a>
+
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        <a href="{% url 'register' %}">
+            <button class="back-btn" type="button">Back</button>
+        </a>
+
+    </div>
+
+</body>
+</html>
