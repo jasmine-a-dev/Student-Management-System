@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-6)c0y5^&ip4#pt38@(th!dug451$-6u$!*l%ckrllww+(q_5%9
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["*"]
 
 import os
 TEMPLATE_DIR=os.path.join(BASE_DIR,'templates')
